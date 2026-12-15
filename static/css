@@ -1,0 +1,42 @@
+:root{--navy:#14284b;--blue:#2d5aa0;--grey:#eef0f4;--line:#d9dde5;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;background:var(--grey);color:#1d2433;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,serif;color:var(--navy)}
+aside{width:240px;flex-shrink:0;background:var(--navy);padding:16px}
+aside h2{color:#fff}
+nav a{display:block;color:#cdd6e8;text-decoration:none;padding:10px 12px;border-left:4px solid transparent;transition:.2s}
+nav a:hover,nav a.active{background:#ffffff18;color:#fff;border-left-color:#8fb2ee}
+nav i{width:22px}
+main{flex:1;min-width:0}
+header{background:#fff;padding:14px 24px;border-bottom:1px solid var(--line);color:var(--navy)}
+section{padding:24px}
+#menu{display:none;margin-right:12px}
+button,.btn{background:var(--blue);color:#fff;border:0;border-radius:5px;padding:9px 14px;cursor:pointer;text-decoration:none;font:inherit;transition:.2s}
+button:hover,.btn:hover{background:var(--navy)}
+.danger{background:var(--red)}
+input,select{padding:9px;border:1px solid var(--line);border-radius:5px;font:inherit;width:100%}
+.cards,.charts,.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card,.panel{background:#fff;border-radius:6px;padding:18px}
+.card{border-left:10px solid var(--navy)}
+.card b{display:block;font:32px Georgia,serif}
+.charts{margin-top:16px}
+.charts canvas{max-height:260px}
+.grid{align-items:end;max-width:850px}
+.search{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.search input,.search select{width:auto;flex:1}
+.filter{max-width:320px;margin-bottom:12px}
+.table{overflow-x:auto;background:#fff;border-radius:6px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:#f7f8fa;color:var(--navy)}
+tr:hover td{background:#f2f5fb}
+.actions{display:flex;gap:6px}
+.late{color:var(--red);font-weight:700}
+.flash{padding:12px;border-radius:5px;background:#e3f3e6}
+.flash.error{background:#fbe4e2;color:var(--red)}
+@media(max-width:760px){
+  aside{display:none;position:fixed;inset:0 auto 0 0;z-index:2;overflow:auto}
+  aside.open{display:block}
+  #menu{display:inline-block}
+  section{padding:14px}
+}
