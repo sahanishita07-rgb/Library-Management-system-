@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import delete_button %}
+{% block content %}<h1>Manage members</h1>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Search members"><button>Search</button><a class="btn" href="{{ url_for('add_member') }}">Add member</a></form>
+<div class="table"><table><tr><th>ID</th><th>Full name</th><th>Email</th><th>Phone</th><th>Address</th><th>Registered</th><th>Actions</th></tr>
+{% for m in members %}<tr><td>{{ m.id }}</td><td>{{ m.name }}</td><td>{{ m.email }}</td><td>{{ m.phone }}</td><td>{{ m.address }}</td><td>{{ m.registered }}</td>
+<td class="actions"><a class="btn" aria-label="Edit" href="{{ url_for('edit_member', item_id=m.id) }}"><i class="fa-solid fa-pen"></i></a>{{ delete_button('members', m.id, token) }}</td></tr>
+{% else %}<tr><td colspan="7">No members found.</td></tr>{% endfor %}</table></div>{% endblock %}
