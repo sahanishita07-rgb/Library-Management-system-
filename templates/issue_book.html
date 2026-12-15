@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "_macros.html" import txn_table %}
+{% block content %}<h1>Issue books</h1>
+<form method="post" class="panel grid"><input type="hidden" name="token" value="{{ token }}">
+<label>Book<select name="book_id" required><option value="">Choose a book</option>{% for b in books %}<option value="{{ b.id }}" {{ 'disabled' if not b.available }}>{{ b.title }} ({{ b.available }} available)</option>{% endfor %}</select></label>
+<label>Member<select name="member_id" required><option value="">Choose a member</option>{% for m in members %}<option value="{{ m.id }}">{{ m.id }} {{ m.name }}</option>{% endfor %}</select></label>
+<label>Issue date<input type="date" name="issued" value="{{ today }}" max="{{ today }}" required></label>
+<label>Due date<input type="date" name="due" value="{{ due }}" required></label>
+<button>Issue book</button></form>
+<h3>Currently issued</h3>{{ txn_table(rows) }}{% endblock %}
