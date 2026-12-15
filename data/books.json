@@ -1,0 +1,46 @@
+[
+  {
+    "id": "B001",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "isbn": "9780132350884",
+    "category": "Programming",
+    "publisher": "Prentice Hall",
+    "year": 2008,
+    "total": 4,
+    "available": 3
+  },
+  {
+    "id": "B002",
+    "title": "Introduction to Algorithms",
+    "author": "Thomas H. Cormen",
+    "isbn": "9780262033848",
+    "category": "Computer Science",
+    "publisher": "MIT Press",
+    "year": 2009,
+    "total": 3,
+    "available": 2
+  },
+  {
+    "id": "B003",
+    "title": "Database System Concepts",
+    "author": "Abraham Silberschatz",
+    "isbn": "9780078022159",
+    "category": "Computer Science",
+    "publisher": "McGraw-Hill",
+    "year": 2010,
+    "total": 2,
+    "available": 2
+  },
+  {
+    "id": "B004",
+    "title": "Wings of Fire",
+    "author": "A. P. J. Abdul Kalam",
+    "isbn": "9788173711466",
+    "category": "Biography",
+    "publisher": "Universities Press",
+    "year": 1999,
+    "total": 5,
+    "available": 5
+  }
+]
