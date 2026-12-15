@@ -1,0 +1,12 @@
+{% macro txn_table(rows) %}
+<div class="table"><table>
+<tr><th>ID</th><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Returned</th><th>Overdue days</th></tr>
+{% for t in rows %}<tr><td>{{ t.id }}</td><td>{{ t.book }}</td><td>{{ t.member }} ({{ t.member_id }})</td><td>{{ t.issued }}</td><td>{{ t.due }}</td>
+<td>{{ t.returned or 'Pending' }}</td><td class="{{ 'late' if t.overdue }}">{{ t.overdue }}</td></tr>
+{% else %}<tr><td colspan="7">No records yet.</td></tr>{% endfor %}
+</table></div>
+{% endmacro %}
+{% macro delete_button(kind, id, token) %}
+<form method="post" action="{{ url_for('delete', kind=kind, item_id=id) }}" data-confirm="Delete {{ id }}?">
+<input type="hidden" name="token" value="{{ token }}"><button class="danger" aria-label="Delete"><i class="fa-solid fa-trash"></i></button></form>
+{% endmacro %}
