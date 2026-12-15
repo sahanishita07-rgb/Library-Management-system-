@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library Management System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<aside id="sidebar">
+  <h2><i class="fa-solid fa-book-open"></i> Library</h2>
+  <nav>
+  {% for ep, icon, label in [('dashboard','gauge','Dashboard'),('books','book','Manage books'),('add_book','circle-plus','Add book'),('members','users','Manage members'),('add_member','user-plus','Add member'),('issue_book','right-from-bracket','Issue books'),('return_book','rotate-left','Return books'),('transactions','clock-rotate-left','Transaction history'),('reports','chart-column','Reports'),('about','circle-info','About project')] %}
+    <a href="{{ url_for(ep) }}" class="{{ 'active' if request.endpoint == ep }}"><i class="fa-solid fa-{{ icon }}"></i> {{ label }}</a>
+  {% endfor %}
+  </nav>
+</aside>
+<main>
+  <header><button id="menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button><strong>Library Management System</strong></header>
+  <section>
+    {% for kind, msg in get_flashed_messages(with_categories=true) %}<p class="flash {{ kind }}">{{ msg }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
