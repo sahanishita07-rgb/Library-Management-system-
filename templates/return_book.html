@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import txn_table %}
+{% block content %}<h1>Return books</h1>
+<form method="post" class="panel grid"><input type="hidden" name="token" value="{{ token }}">
+<label>Member<select name="member_id" required><option value="">Choose a member</option>{% for m in members %}<option value="{{ m.id }}">{{ m.id }} {{ m.name }}</option>{% endfor %}</select></label>
+<label>Book<select name="book_id" required><option value="">Choose a book</option>{% for b in books %}<option value="{{ b.id }}">{{ b.title }}</option>{% endfor %}</select></label>
+<button>Return book</button></form>
+<h3>Pending</h3>{{ txn_table(pending) }}<h3>Returned</h3>{{ txn_table(returned) }}{% endblock %}
