@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}<h1>{{ 'Edit book ' ~ item.id if item else 'Add book' }}</h1>
+<form method="post" class="panel grid"><input type="hidden" name="token" value="{{ token }}">
+{% for name, label, type in [('title','Book title','text'),('author','Author','text'),('isbn','ISBN','text'),('category','Category','text'),('publisher','Publisher','text'),('year','Publication year','number'),('total','Total copies','number')] %}
+<label>{{ label }}<input name="{{ name }}" type="{{ type }}" value="{{ v.get(name, '') }}" {{ 'min=0' if type == 'number' }} required></label>{% endfor %}
+<button>Save book</button></form>{% endblock %}
