@@ -1,0 +1,18 @@
+[
+  {
+    "id": "T001",
+    "book_id": "B001",
+    "member_id": "M001",
+    "issued": "2026-11-22",
+    "due": "2026-12-06",
+    "returned": null
+  },
+  {
+    "id": "T002",
+    "book_id": "B002",
+    "member_id": "M002",
+    "issued": "2026-12-09",
+    "due": "2026-12-23",
+    "returned": null
+  }
+]
