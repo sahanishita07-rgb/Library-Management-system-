@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "_macros.html" import delete_button %}
+{% block content %}<h1>Manage books</h1>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Title, author, ISBN or category">
+<select name="category"><option value="">All categories</option>{% for c in categories %}<option {{ 'selected' if c == category }}>{{ c }}</option>{% endfor %}</select>
+<button>Search</button><a class="btn" href="{{ url_for('add_book') }}">Add book</a></form>
+<div class="table"><table><tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th><th>Publisher</th><th>Year</th><th>Available / total</th><th>Actions</th></tr>
+{% for b in books %}<tr><td>{{ b.id }}</td><td>{{ b.title }}</td><td>{{ b.author }}</td><td>{{ b.isbn }}</td><td>{{ b.category }}</td><td>{{ b.publisher }}</td><td>{{ b.year }}</td>
+<td class="{{ 'late' if not b.available }}">{{ b.available }} / {{ b.total }}</td>
+<td class="actions"><a class="btn" aria-label="Edit" href="{{ url_for('edit_book', item_id=b.id) }}"><i class="fa-solid fa-pen"></i></a>{{ delete_button('books', b.id, token) }}</td></tr>
+{% else %}<tr><td colspan="9">No books found.</td></tr>{% endfor %}</table></div>{% endblock %}
