@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}<h1>{{ 'Edit member ' ~ item.id if item else 'Add member' }}</h1>
+<form method="post" class="panel grid"><input type="hidden" name="token" value="{{ token }}">
+{% for name, label, type in [('name','Full name','text'),('email','Email','email'),('phone','Phone number','tel'),('address','Address','text')] %}
+<label>{{ label }}<input name="{{ name }}" type="{{ type }}" value="{{ v.get(name, '') }}" required></label>{% endfor %}
+<button>Save member</button></form>{% endblock %}
