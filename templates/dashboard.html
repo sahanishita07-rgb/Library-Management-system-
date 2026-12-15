@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import txn_table %}
+{% block content %}<h1>Dashboard</h1>
+<div class="cards">{% for label, n in stats.items() %}<div class="card"><b>{{ n }}</b>{{ label }}</div>{% endfor %}</div>
+<div class="charts"><div class="panel"><h3>Copy availability</h3><canvas id="availability"></canvas></div>
+<div class="panel"><h3>Copies by category</h3><canvas id="category"></canvas></div></div>
+<h3>Recent transactions</h3>{{ txn_table(recent) }}{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+drawChart("availability", "doughnut", ["Available", "Issued"], {{ [stats['Available copies'], stats['Issued copies']]|tojson }});
+drawChart("category", "bar", {{ categories.keys()|list|tojson }}, {{ categories.values()|list|tojson }});
+</script>{% endblock %}
